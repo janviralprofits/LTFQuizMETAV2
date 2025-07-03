@@ -63,6 +63,7 @@ export default function Quiz() {
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
   const [isTransitioning, setIsTransitioning] = useState(false);
+  const [showLoader, setShowLoader] = useState(false);
 
   const currentQuestion = quizData[currentQuestionIndex];
   const progress = ((currentQuestionIndex + 1) / quizData.length) * 100;
@@ -72,10 +73,24 @@ export default function Quiz() {
     
     setSelectedAnswer(answerIndex);
 
-    // Wait a bit then proceed to next question or redirect
-    setTimeout(() => {
-      nextQuestion();
-    }, 200);
+    // Check if this is the last question
+    const isLastQuestion = currentQuestionIndex + 1 >= quizData.length;
+    
+    if (isLastQuestion) {
+      // Show loader after selection animation
+      setTimeout(() => {
+        setShowLoader(true);
+        // Redirect after showing loader for a moment
+        setTimeout(() => {
+          window.location.href = 'https://app.gohighlevel.com/v2/preview/2ff5eBYXGonV840B6g9W?notrack=true';
+        }, 1500);
+      }, 200);
+    } else {
+      // Wait a bit then proceed to next question
+      setTimeout(() => {
+        nextQuestion();
+      }, 200);
+    }
   };
 
   const nextQuestion = () => {
@@ -94,7 +109,7 @@ export default function Quiz() {
   };
 
   return (
-    <div className="quiz-gradient-bg flex items-center justify-center px-4 relative h-screen">
+    <div className="quiz-gradient-bg flex items-start sm:items-center justify-center px-4 relative h-screen">
       {/* Progress Bar */}
       <div className="fixed top-0 left-0 w-full bg-gray-200 bg-opacity-30 z-50 h-2">
         <div 
@@ -114,35 +129,50 @@ export default function Quiz() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -20 }}
           transition={{ duration: 0.3 }}
-          className="quiz-card bg-white rounded-2xl p-4 sm:p-8 md:p-12 max-w-2xl w-full mx-2 sm:mx-4"
+          className="quiz-card bg-white rounded-2xl p-4 sm:p-8 md:p-12 max-w-2xl w-full mx-2 sm:mx-4 mt-20 sm:mt-0"
         >
-          {/* Question Counter */}
-          <div className="text-sm text-gray-500 mb-4 sm:mb-6 text-center">
-            Question {currentQuestionIndex + 1} of {quizData.length}
-          </div>
-
-          {/* Question */}
-          <h1 className="text-lg sm:text-xl md:text-3xl font-semibold text-gray-900 text-center mb-6 md:mb-8 leading-tight">
-            {currentQuestion.question}
-          </h1>
-
-          {/* Answer Options */}
-          <div className="space-y-4">
-            {currentQuestion.answers.map((answer, index) => (
-              <div
-                key={index}
-                onClick={() => handleAnswerSelect(index)}
-                className={`answer-option border-2 border-gray-200 rounded-xl p-4 sm:p-6 flex items-center space-x-3 sm:space-x-4 ${
-                  selectedAnswer === index ? 'selected' : ''
-                }`}
-              >
-                <div className="flex-shrink-0 w-6 h-6 sm:w-8 sm:h-8 bg-gray-100 rounded-full flex items-center justify-center text-gray-700 font-medium text-sm sm:text-base">
-                  {index + 1}
-                </div>
-                <p className="text-sm sm:text-base text-gray-800 font-medium">{answer}</p>
+          {showLoader ? (
+            /* Loading State */
+            <div className="flex flex-col items-center justify-center py-16">
+              <div className="w-12 h-12 rounded-full border-4 border-gray-200 border-t-transparent animate-spin" 
+                   style={{
+                     borderTopColor: 'hsl(213, 94%, 68%)',
+                     background: 'linear-gradient(135deg, hsl(213, 94%, 68%), hsl(231, 78%, 58%))'
+                   }}>
               </div>
-            ))}
-          </div>
+              <p className="text-gray-600 mt-4 text-center">Preparing your results...</p>
+            </div>
+          ) : (
+            <>
+              {/* Question Counter */}
+              <div className="text-sm text-gray-500 mb-4 sm:mb-6 text-center">
+                Question {currentQuestionIndex + 1} of {quizData.length}
+              </div>
+
+              {/* Question */}
+              <h1 className="text-lg sm:text-xl md:text-3xl font-semibold text-gray-900 text-center mb-6 md:mb-8 leading-tight">
+                {currentQuestion.question}
+              </h1>
+
+              {/* Answer Options */}
+              <div className="space-y-4">
+                {currentQuestion.answers.map((answer, index) => (
+                  <div
+                    key={index}
+                    onClick={() => handleAnswerSelect(index)}
+                    className={`answer-option border-2 border-gray-200 rounded-xl p-4 sm:p-6 flex items-center space-x-3 sm:space-x-4 ${
+                      selectedAnswer === index ? 'selected' : ''
+                    }`}
+                  >
+                    <div className="flex-shrink-0 w-6 h-6 sm:w-8 sm:h-8 bg-gray-100 rounded-full flex items-center justify-center text-gray-700 font-medium text-sm sm:text-base">
+                      {index + 1}
+                    </div>
+                    <p className="text-sm sm:text-base text-gray-800 font-medium">{answer}</p>
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
         </motion.div>
       </AnimatePresence>
     </div>
