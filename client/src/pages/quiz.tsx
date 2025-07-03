@@ -94,7 +94,7 @@ export default function Quiz() {
   };
 
   return (
-    <div className="quiz-gradient-bg flex items-center justify-center p-4 relative">
+    <div className="quiz-gradient-bg flex items-start sm:items-center justify-center pt-20 sm:pt-4 pb-4 px-4 relative min-h-screen">
       {/* Progress Bar */}
       <div className="fixed top-0 left-0 w-full bg-gray-200 bg-opacity-30 z-50 h-2">
         <div 
