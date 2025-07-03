@@ -66,7 +66,10 @@
 
 /* Quiz specific styles */
 .quiz-gradient-bg {
-  background: linear-gradient(135deg, var(--quiz-gradient-start) 0%, var(--quiz-gradient-end) 100%);
+  background-image: url('@assets/Mask-group-1_1751545599362.png');
+  background-position: top center;
+  background-repeat: no-repeat;
+  background-size: cover;
   min-height: 100vh;
 }
 
