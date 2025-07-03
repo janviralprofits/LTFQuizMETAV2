@@ -65,7 +65,7 @@ export default function Quiz() {
   const [isTransitioning, setIsTransitioning] = useState(false);
 
   const currentQuestion = quizData[currentQuestionIndex];
-  const progress = (currentQuestionIndex / quizData.length) * 100;
+  const progress = ((currentQuestionIndex + 1) / quizData.length) * 100;
 
   const handleAnswerSelect = (answerIndex: number) => {
     if (isTransitioning) return;
@@ -84,7 +84,7 @@ export default function Quiz() {
     setTimeout(() => {
       if (currentQuestionIndex + 1 >= quizData.length) {
         // Last question - redirect to GHL URL
-        window.location.href = 'https://your-ghl-funnel-url.com'; // Replace with actual GHL URL
+        window.location.href = 'https://app.gohighlevel.com/v2/preview/2ff5eBYXGonV840B6g9W?notrack=true';
       } else {
         setCurrentQuestionIndex(prev => prev + 1);
         setSelectedAnswer(null);
@@ -96,12 +96,13 @@ export default function Quiz() {
   return (
     <div className="quiz-gradient-bg flex items-center justify-center p-4 relative">
       {/* Progress Bar */}
-      <div className="fixed top-0 left-0 w-full bg-white bg-opacity-20 backdrop-blur-sm z-50">
+      <div className="fixed top-0 left-0 w-full bg-gray-200 bg-opacity-30 z-50 h-2">
         <div 
-          className="progress-bar h-1 transition-all duration-500 ease-in-out"
+          className="progress-bar h-full transition-all duration-700 ease-out"
           style={{ 
             width: `${progress}%`,
-            background: 'linear-gradient(90deg, hsl(213, 94%, 68%), hsl(231, 78%, 58%))'
+            background: 'linear-gradient(90deg, hsl(213, 94%, 68%), hsl(231, 78%, 58%))',
+            boxShadow: '0 2px 10px rgba(59, 130, 246, 0.5)'
           }}
         />
       </div>
