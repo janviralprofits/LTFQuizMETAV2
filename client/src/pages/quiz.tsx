@@ -75,7 +75,7 @@ export default function Quiz() {
     // Wait a bit then proceed to next question or redirect
     setTimeout(() => {
       nextQuestion();
-    }, 600);
+    }, 200);
   };
 
   const nextQuestion = () => {
@@ -90,7 +90,7 @@ export default function Quiz() {
         setSelectedAnswer(null);
       }
       setIsTransitioning(false);
-    }, 300);
+    }, 200);
   };
 
   return (
@@ -113,7 +113,7 @@ export default function Quiz() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -20 }}
-          transition={{ duration: 0.5 }}
+          transition={{ duration: 0.3 }}
           className="quiz-card bg-white rounded-2xl p-8 md:p-12 max-w-2xl w-full mx-4"
         >
           {/* Question Counter */}
