@@ -83,7 +83,7 @@ export default function Quiz() {
         // Redirect after showing loader for a moment
         setTimeout(() => {
           window.location.href = 'https://app.gohighlevel.com/v2/preview/2ff5eBYXGonV840B6g9W?notrack=true';
-        }, 1500);
+        }, 1000);
       }, 200);
     } else {
       // Wait a bit then proceed to next question
@@ -129,7 +129,7 @@ export default function Quiz() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -20 }}
           transition={{ duration: 0.3 }}
-          className="quiz-card bg-white rounded-2xl p-4 sm:p-8 md:p-12 max-w-2xl w-full mx-2 sm:mx-4 mt-20 sm:mt-0"
+          className="quiz-card bg-white rounded-2xl p-4 sm:p-8 md:p-12 max-w-2xl w-full mx-2 sm:mx-4 mt-20 sm:mt-0 py-10 sm:py-4 md:py-12"
         >
           {showLoader ? (
             /* Loading State */
