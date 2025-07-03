@@ -114,15 +114,15 @@ export default function Quiz() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -20 }}
           transition={{ duration: 0.3 }}
-          className="quiz-card bg-white rounded-2xl p-8 md:p-12 max-w-2xl w-full mx-4"
+          className="quiz-card bg-white rounded-2xl p-4 sm:p-8 md:p-12 max-w-2xl w-full mx-2 sm:mx-4"
         >
           {/* Question Counter */}
-          <div className="text-sm text-gray-500 mb-6 text-center">
+          <div className="text-sm text-gray-500 mb-4 sm:mb-6 text-center">
             Question {currentQuestionIndex + 1} of {quizData.length}
           </div>
 
           {/* Question */}
-          <h1 className="text-2xl md:text-3xl font-semibold text-gray-900 text-center mb-8 leading-tight">
+          <h1 className="text-lg sm:text-xl md:text-3xl font-semibold text-gray-900 text-center mb-6 md:mb-8 leading-tight">
             {currentQuestion.question}
           </h1>
 
@@ -132,14 +132,14 @@ export default function Quiz() {
               <div
                 key={index}
                 onClick={() => handleAnswerSelect(index)}
-                className={`answer-option border-2 border-gray-200 rounded-xl p-6 flex items-center space-x-4 ${
+                className={`answer-option border-2 border-gray-200 rounded-xl p-4 sm:p-6 flex items-center space-x-3 sm:space-x-4 ${
                   selectedAnswer === index ? 'selected' : ''
                 }`}
               >
-                <div className="flex-shrink-0 w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center text-gray-700 font-medium">
+                <div className="flex-shrink-0 w-6 h-6 sm:w-8 sm:h-8 bg-gray-100 rounded-full flex items-center justify-center text-gray-700 font-medium text-sm sm:text-base">
                   {index + 1}
                 </div>
-                <p className="text-gray-800 font-medium">{answer}</p>
+                <p className="text-sm sm:text-base text-gray-800 font-medium">{answer}</p>
               </div>
             ))}
           </div>
