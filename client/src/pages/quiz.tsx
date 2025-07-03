@@ -149,7 +149,7 @@ export default function Quiz() {
                 <div
                   key={index}
                   onClick={() => handleAnswerSelect(index)}
-                  className={`answer-option border-2 border-gray-200 rounded-xl p-6 flex items-start space-x-4 ${
+                  className={`answer-option border-2 border-gray-200 rounded-xl p-6 flex items-center space-x-4 ${
                     selectedAnswer === index ? 'selected' : ''
                   }`}
                 >
