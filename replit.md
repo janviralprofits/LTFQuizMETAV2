@@ -88,7 +88,8 @@ This is a React-based web application featuring an interactive quiz about starti
 - Drizzle migrations stored in `./migrations` directory
 
 ## Changelog
-- July 03, 2025. Initial setup
+- July 03, 2025. Initial setup with YouTube quiz functionality
+- July 03, 2025. Updated quiz to redirect to GHL funnel instead of recording answers
 
 ## User Preferences
 

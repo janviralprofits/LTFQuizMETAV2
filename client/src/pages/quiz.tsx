@@ -1,8 +1,5 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Check } from "lucide-react";
-import { Progress } from "@/components/ui/progress";
-import { Button } from "@/components/ui/button";
 
 interface QuizQuestion {
   question: string;
@@ -64,26 +61,18 @@ const quizData: QuizQuestion[] = [
 
 export default function Quiz() {
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
-  const [userAnswers, setUserAnswers] = useState<number[]>([]);
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
-  const [isCompleted, setIsCompleted] = useState(false);
   const [isTransitioning, setIsTransitioning] = useState(false);
 
   const currentQuestion = quizData[currentQuestionIndex];
   const progress = (currentQuestionIndex / quizData.length) * 100;
-  const completedProgress = isCompleted ? 100 : progress;
 
   const handleAnswerSelect = (answerIndex: number) => {
     if (isTransitioning) return;
     
     setSelectedAnswer(answerIndex);
-    
-    // Store the answer
-    const newAnswers = [...userAnswers];
-    newAnswers[currentQuestionIndex] = answerIndex;
-    setUserAnswers(newAnswers);
 
-    // Wait a bit then proceed to next question
+    // Wait a bit then proceed to next question or redirect
     setTimeout(() => {
       nextQuestion();
     }, 600);
@@ -94,20 +83,14 @@ export default function Quiz() {
     
     setTimeout(() => {
       if (currentQuestionIndex + 1 >= quizData.length) {
-        setIsCompleted(true);
+        // Last question - redirect to GHL URL
+        window.location.href = 'https://your-ghl-funnel-url.com'; // Replace with actual GHL URL
       } else {
         setCurrentQuestionIndex(prev => prev + 1);
         setSelectedAnswer(null);
       }
       setIsTransitioning(false);
     }, 300);
-  };
-
-  const handleCompletion = () => {
-    // TODO: Implement funnel next step logic
-    console.log('Quiz completed. User answers:', userAnswers);
-    // For now, just show an alert
-    alert('Thank you for completing the quiz! Your personalized plan is being prepared.');
   };
 
   return (
@@ -117,77 +100,49 @@ export default function Quiz() {
         <div 
           className="progress-bar h-1 transition-all duration-500 ease-in-out"
           style={{ 
-            width: `${completedProgress}%`,
+            width: `${progress}%`,
             background: 'linear-gradient(90deg, hsl(213, 94%, 68%), hsl(231, 78%, 58%))'
           }}
         />
       </div>
 
       <AnimatePresence mode="wait">
-        {!isCompleted ? (
-          <motion.div
-            key={currentQuestionIndex}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.5 }}
-            className="quiz-card bg-white rounded-2xl p-8 md:p-12 max-w-2xl w-full mx-4"
-          >
-            {/* Question Counter */}
-            <div className="text-sm text-gray-500 mb-6 text-center">
-              Question {currentQuestionIndex + 1} of {quizData.length}
-            </div>
+        <motion.div
+          key={currentQuestionIndex}
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -20 }}
+          transition={{ duration: 0.5 }}
+          className="quiz-card bg-white rounded-2xl p-8 md:p-12 max-w-2xl w-full mx-4"
+        >
+          {/* Question Counter */}
+          <div className="text-sm text-gray-500 mb-6 text-center">
+            Question {currentQuestionIndex + 1} of {quizData.length}
+          </div>
 
-            {/* Question */}
-            <h1 className="text-2xl md:text-3xl font-semibold text-gray-900 text-center mb-8 leading-tight">
-              {currentQuestion.question}
-            </h1>
+          {/* Question */}
+          <h1 className="text-2xl md:text-3xl font-semibold text-gray-900 text-center mb-8 leading-tight">
+            {currentQuestion.question}
+          </h1>
 
-            {/* Answer Options */}
-            <div className="space-y-4">
-              {currentQuestion.answers.map((answer, index) => (
-                <div
-                  key={index}
-                  onClick={() => handleAnswerSelect(index)}
-                  className={`answer-option border-2 border-gray-200 rounded-xl p-6 flex items-center space-x-4 ${
-                    selectedAnswer === index ? 'selected' : ''
-                  }`}
-                >
-                  <div className="flex-shrink-0 w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center text-gray-700 font-medium">
-                    {index + 1}
-                  </div>
-                  <p className="text-gray-800 font-medium">{answer}</p>
-                </div>
-              ))}
-            </div>
-          </motion.div>
-        ) : (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="quiz-card bg-white rounded-2xl p-8 md:p-12 max-w-2xl w-full mx-4"
-          >
-            <div className="text-center">
-              <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
-                <Check className="w-8 h-8 text-green-600" />
-              </div>
-              <h2 className="text-3xl font-bold text-gray-900 mb-4">Quiz Complete!</h2>
-              <p className="text-gray-600 mb-8">
-                Thank you for completing our YouTube earnings assessment. Based on your responses, 
-                we'll provide you with personalized recommendations.
-              </p>
-              
-              <Button
-                onClick={handleCompletion}
-                className="bg-[hsl(231,78%,58%)] hover:bg-[hsl(213,94%,68%)] text-white font-semibold py-4 px-8 rounded-xl transition-all duration-200 transform hover:scale-105"
-                size="lg"
+          {/* Answer Options */}
+          <div className="space-y-4">
+            {currentQuestion.answers.map((answer, index) => (
+              <div
+                key={index}
+                onClick={() => handleAnswerSelect(index)}
+                className={`answer-option border-2 border-gray-200 rounded-xl p-6 flex items-center space-x-4 ${
+                  selectedAnswer === index ? 'selected' : ''
+                }`}
               >
-                Get My Personalized Plan
-              </Button>
-            </div>
-          </motion.div>
-        )}
+                <div className="flex-shrink-0 w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center text-gray-700 font-medium">
+                  {index + 1}
+                </div>
+                <p className="text-gray-800 font-medium">{answer}</p>
+              </div>
+            ))}
+          </div>
+        </motion.div>
       </AnimatePresence>
     </div>
   );
