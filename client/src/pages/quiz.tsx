@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 interface QuizQuestion {
@@ -67,6 +67,13 @@ export default function Quiz() {
 
   const currentQuestion = quizData[currentQuestionIndex];
   const progress = ((currentQuestionIndex + 1) / quizData.length) * 100;
+
+  // Notify parent window when quiz loads (for iframe embedding)
+  useEffect(() => {
+    if (window.parent !== window) {
+      window.parent.postMessage('quiz-loaded', '*');
+    }
+  }, []);
 
   const handleAnswerSelect = (answerIndex: number) => {
     if (isTransitioning) return;
