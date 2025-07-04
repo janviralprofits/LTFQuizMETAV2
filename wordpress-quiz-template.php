@@ -67,22 +67,65 @@ Template Name: Full Screen Quiz
     id="quiz-iframe"
     src="<?php echo esc_url(get_field('quiz_url') ?: 'YOUR_REPLIT_URL_HERE'); ?>"
     title="YouTube Monetization Quiz"
-    onload="document.getElementById('quiz-loading').classList.add('hidden');"
+    allow="fullscreen; payment; microphone; camera"
+    sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-top-navigation allow-modals"
     style="display: none;">
 </iframe>
 
 <script>
-// Show iframe once loaded
-document.getElementById('quiz-iframe').onload = function() {
-    document.getElementById('quiz-loading').style.display = 'none';
-    document.getElementById('quiz-iframe').style.display = 'block';
-};
+// Enhanced loading detection
+let iframeLoaded = false;
+const iframe = document.getElementById('quiz-iframe');
+const loading = document.getElementById('quiz-loading');
 
-// Fallback in case onload doesn't fire
+function showQuiz() {
+    if (!iframeLoaded) {
+        iframeLoaded = true;
+        loading.style.display = 'none';
+        iframe.style.display = 'block';
+        console.log('Quiz iframe loaded successfully');
+    }
+}
+
+function handleError() {
+    console.error('Quiz iframe failed to load');
+    loading.innerHTML = '<div style="text-align: center;"><p>Unable to load quiz. <a href="' + iframe.src + '" target="_blank" style="color: white; text-decoration: underline;">Click here to open in new tab</a></p></div>';
+}
+
+// Multiple detection methods
+iframe.onload = showQuiz;
+iframe.onerror = handleError;
+
+// Check if iframe content is accessible
+iframe.addEventListener('load', function() {
+    try {
+        // Try to access iframe content to verify it loaded
+        const iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
+        if (iframeDoc.body) {
+            showQuiz();
+        }
+    } catch (e) {
+        // Cross-origin restriction - but iframe might still be loading
+        showQuiz();
+    }
+});
+
+// Fallback timeout with error handling
 setTimeout(function() {
-    document.getElementById('quiz-loading').style.display = 'none';
-    document.getElementById('quiz-iframe').style.display = 'block';
-}, 3000);
+    if (!iframeLoaded) {
+        try {
+            // Check if iframe has content
+            if (iframe.contentWindow && iframe.contentWindow.location.href !== 'about:blank') {
+                showQuiz();
+            } else {
+                handleError();
+            }
+        } catch (e) {
+            // Assume loaded if we can't check (CORS)
+            showQuiz();
+        }
+    }
+}, 5000);
 
 // Add spinning animation
 const style = document.createElement('style');
