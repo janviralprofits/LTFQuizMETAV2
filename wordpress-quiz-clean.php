@@ -13,8 +13,10 @@ remove_action('wp_footer', 'wp_print_footer_scripts', 20);
 remove_action('wp_head', 'wp_head');
 remove_action('wp_footer', 'wp_footer');
 
-// Get quiz URL
-$quiz_url = get_field('quiz_url') ?: 'YOUR_REPLIT_URL_HERE';
+// Get quiz URL and preserve query parameters
+$base_quiz_url = get_field('quiz_url') ?: 'YOUR_REPLIT_URL_HERE';
+$query_string = $_SERVER['QUERY_STRING'] ?? '';
+$quiz_url = $query_string ? $base_quiz_url . '?' . $query_string : $base_quiz_url;
 ?>
 <!DOCTYPE html>
 <html lang="en">
