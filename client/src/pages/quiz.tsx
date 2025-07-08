@@ -80,15 +80,14 @@ export default function Quiz() {
     return window.location.search;
   };
 
-  // Function to build GHL URL with preserved parameters
-  const buildGHLUrl = () => {
-    const baseUrl = 'https://app.gohighlevel.com/v2/preview/2ff5eBYXGonV840B6g9W?notrack=true';
+  // Function to build redirect URL with preserved parameters
+  const buildRedirectUrl = () => {
+    const baseUrl = 'https://lp.viralprofits.yt/get-access';
     const currentParams = getUrlParams();
     
     if (currentParams) {
-      // Remove the leading '?' from current params since baseUrl already has '?'
-      const cleanParams = currentParams.substring(1);
-      return `${baseUrl}&${cleanParams}`;
+      // Add current params to the base URL
+      return `${baseUrl}${currentParams}`;
     }
     
     return baseUrl;
@@ -108,7 +107,7 @@ export default function Quiz() {
         setShowLoader(true);
         // Redirect after showing loader for a moment
         setTimeout(() => {
-          window.location.href = buildGHLUrl();
+          window.location.href = buildRedirectUrl();
         }, 1000);
       }, 200);
     } else {
@@ -124,8 +123,8 @@ export default function Quiz() {
     
     setTimeout(() => {
       if (currentQuestionIndex + 1 >= quizData.length) {
-        // Last question - redirect to GHL URL with preserved parameters
-        window.location.href = buildGHLUrl();
+        // Last question - redirect to landing page with preserved parameters
+        window.location.href = buildRedirectUrl();
       } else {
         setCurrentQuestionIndex(prev => prev + 1);
         setSelectedAnswer(null);
