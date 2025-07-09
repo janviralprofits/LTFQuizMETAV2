@@ -130,6 +130,7 @@ export default function Quiz() {
 
           try {
             if (window.top && typeof window.top.location !== "undefined") {
+              console.log("Redirecting using window.top to:", redirectUrl);
               window.top.location.href = redirectUrl;
             } else {
               throw new Error("window.top is unavailable or blocked.");
