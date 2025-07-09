@@ -75,9 +75,27 @@ export default function Quiz() {
     }
   }, []);
 
-  // Function to get and preserve URL parameters
+  // Function to get and preserve URL parameters from current page and parent (for iframe)
   const getUrlParams = () => {
-    return window.location.search;
+    let params = new URLSearchParams(window.location.search);
+    
+    // If we're in an iframe, try to get parameters from parent URL
+    try {
+      if (window.parent !== window && window.parent.location.search) {
+        const parentParams = new URLSearchParams(window.parent.location.search);
+        // Merge parent parameters with current parameters
+        for (const [key, value] of parentParams) {
+          if (!params.has(key)) {
+            params.set(key, value);
+          }
+        }
+      }
+    } catch (e) {
+      // Cross-origin restrictions prevent access to parent URL, that's OK
+      // We'll use only the iframe URL parameters
+    }
+    
+    return params.toString() ? `?${params.toString()}` : '';
   };
 
   // Function to build redirect URL with preserved parameters
@@ -86,7 +104,7 @@ export default function Quiz() {
     const currentParams = getUrlParams();
     
     if (currentParams) {
-      // Add current params to the base URL
+      // Add current params to the base URL (getUrlParams already includes '?')
       return `${baseUrl}${currentParams}`;
     }
     
