@@ -125,7 +125,12 @@ export default function Quiz() {
         setShowLoader(true);
         // Redirect after showing loader for a moment
         setTimeout(() => {
-          window.location.href = buildRedirectUrl();
+          // Break out of iframe and redirect in the full browser window
+          if (window.top) {
+            window.top.location.href = buildRedirectUrl();
+          } else {
+            window.location.href = buildRedirectUrl();
+          }
         }, 1000);
       }, 200);
     } else {
@@ -142,7 +147,12 @@ export default function Quiz() {
     setTimeout(() => {
       if (currentQuestionIndex + 1 >= quizData.length) {
         // Last question - redirect to landing page with preserved parameters
-        window.location.href = buildRedirectUrl();
+        // Break out of iframe and redirect in the full browser window
+        if (window.top) {
+          window.top.location.href = buildRedirectUrl();
+        } else {
+          window.location.href = buildRedirectUrl();
+        }
       } else {
         setCurrentQuestionIndex(prev => prev + 1);
         setSelectedAnswer(null);
