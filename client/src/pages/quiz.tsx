@@ -70,6 +70,8 @@ export default function Quiz() {
 
   // Notify parent window when quiz loads (for iframe embedding)
   useEffect(() => {
+    const params = buildRedirectUrl();
+    console.log("Quiz component mounted - params identified: ", params);
     if (window.parent !== window) {
       window.parent.postMessage("quiz-loaded", "*");
     }
@@ -93,6 +95,7 @@ export default function Quiz() {
     } catch (e) {
       // Cross-origin restrictions prevent access to parent URL, that's OK
       // We'll use only the iframe URL parameters
+      console.warn("Access to parent URL blocked:", e);
     }
 
     return params.toString() ? `?${params.toString()}` : "";
@@ -107,7 +110,7 @@ export default function Quiz() {
       // Add current params to the base URL (getUrlParams already includes '?')
       return `${baseUrl}${currentParams}`;
     }
-
+    // No parameters to preserve
     return baseUrl;
   };
 
