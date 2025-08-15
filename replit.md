@@ -90,6 +90,11 @@ This is a React-based web application featuring an interactive quiz about starti
 ## Changelog
 - July 03, 2025. Initial setup with YouTube quiz functionality
 - July 03, 2025. Updated quiz to redirect to GHL funnel instead of recording answers
+- January 08, 2025. Enhanced iframe embedding with proper headers and WordPress integration templates
+- January 08, 2025. Added URL parameter preservation for advertising attribution (YouTube, Google, Facebook ads)
+- January 08, 2025. Implemented iframe breakout functionality using window.top.location.href for proper redirection
+- January 08, 2025. Updated redirect URL to https://viralprofits.co/get-access
+- January 08, 2025. Prepared project for GitHub with comprehensive README, LICENSE, and proper .gitignore
 
 ## User Preferences
 
